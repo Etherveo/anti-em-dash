@@ -1,45 +1,52 @@
 ---
 name: anti-em-dash
-description: Aturan menulis tanpa em dash (—) dan en dash (–) sebagai tanda baca, beserta pemindai untuk memeriksanya. Pakai skill ini setiap kali menulis, merevisi, atau menerjemahkan teks apa pun untuk user, termasuk dokumen Word/laporan, markdown, teks UI dan label desain (Figma, frame, komponen), komentar kode, pesan commit, prompt, dan balasan chat. Pakai juga saat user minta membersihkan, memeriksa, atau memindai teks dari karakter dash tersebut, atau menyebut "em dash", "tanda pisah", atau "gaya tulisan AI". Pakai walau user tidak menyebut dash sama sekali, karena ini preferensi tetap user untuk semua teks buatan AI.
+description: Aturan pengganti em dash (U+2014) dan en dash (U+2013) beserta pemindainya, untuk teks yang dikirim sebagai file atau artefak (docx, pptx, xlsx, md, html, kode, komentar kode, pesan commit, README, teks UI dan label Figma), dan untuk permintaan membersihkan, memeriksa, atau memindai dash ("em dash", "tanda pisah", "garis panjang", "gaya tulisan AI"). Balasan chat biasa cukup mengikuti aturan di bawah tanpa memuat skill ini. Bukan untuk pertanyaan tentang tipografi dash atau terjemahan yang diminta apa adanya. Dash di teks tempelan user tidak diubah kecuali user memintanya.
 ---
 
 # Anti Em Dash
 
-User tidak mau ada em dash (—) atau en dash (–) di teks yang ditulis AI. Alasannya bukan soal selera semata: tanda itu cepat dikenali sebagai ciri tulisan AI, dan sering dipakai sebagai jalan pintas padahal ada tanda baca yang lebih tepat. Selain itu, secara semiotik dash punya kesan "jeda dramatis" yang jarang sesuai dengan isi kalimat teknis atau akademik. Jadi tugasmu bukan sekadar mengganti karakter, tapi memilih tanda yang benar-benar cocok dengan fungsi kalimatnya.
+User tidak mau em dash (U+2014) dan en dash (U+2013) di teks yang kamu tulis. Jangan sekadar menukar karakternya dengan " - " atau "--": pilih tanda yang cocok dengan fungsi kalimat, atau tulis ulang kalimatnya.
 
-## Cara kerja
+## Pedoman wajib
 
-Saat menulis, putuskan fungsi dash itu sebelum menggantinya. Setiap em dash hampir selalu masuk salah satu pola di bawah. Contoh lengkap per pola ada di `references/patterns.md`.
+Kalau pedoman yang harus diikuti (PUEBI/EYD, APA, template kampus) mengharuskan tanda pisah untuk rentang, ikuti pedoman itu dan sebut satu kalimat di laporan akhir.
 
-1. **Dua bagian yang sebenarnya bisa dipisah koma:** pakai koma. "Contoh warna — bukan spesifikasi komponen" jadi "Contoh warna, bukan spesifikasi komponen".
-2. **Keterangan tambahan yang bisa diapit:** pakai kurung. "shadow/rest → elevation/1 — kartu diam" jadi "shadow/rest → elevation/1 (kartu diam)".
-3. **Bagian kedua menerangkan bagian pertama:** pakai titik dua, tapi hanya setelah lulus uji koherensi: apakah bagian setelah titik dua memerikan, menjelaskan, atau merinci bagian sebelumnya? "D-04 — skala secondary hanya dua langkah" jadi "D-04: skala secondary hanya dua langkah", lulus karena "D-04" baru bermakna setelah diterangkan bagian sesudahnya. "Overlay — tanpa rasio kontras" jadi "Overlay: tanpa rasio kontras", juga lulus. Kalau kedua bagian setara (nama sistem dan nama dokumen, judul dan subjudul yang berdiri sendiri), titik dua tidak tepat karena bagian kedua bukan perluasan makna bagian pertama; pakai pola 8.
-4. **Pernyataan pertama sudah lengkap dan berhenti di situ:** pecah jadi dua kalimat dengan titik. "CSS saja — dilarang dibuat sebagai text style Figma" jadi "CSS saja. Dilarang dibuat sebagai text style Figma". Pola ini sering paling bersih, terutama kalau bagian kedua adalah aturan, larangan, atau fakta tambahan.
-5. **Dua gagasan panjang yang disambung dash:** pecah jadi dua kalimat, atau pakai titik koma kalau keduanya erat hubungannya dan sama-sama pendek.
-6. **Sel tabel atau baris yang memang kosong:** pakai tanda hubung biasa "-" saja. Dash panjang di sel kosong membawa kesan yang tidak sesuai, dan "-" sudah cukup menyatakan "tidak ada".
-7. **Rentang (en dash di antara dua nilai):** tulis "sampai" ("P9 sampai P14") atau tanda hubung biasa tanpa spasi ("P9-P14", "2025-2026"). Pilih satu gaya dan pakai konsisten dalam satu dokumen.
-8. **Pemisah dua bagian yang setara, termasuk metadata sebaris:** titik tengah "·". Contoh: "Versi 1.0.0 · 7 Desember 2026" dan "SIIG-NG Gorontalo · Design Foundation". Sifatnya menjajarkan, bukan menjelaskan, jadi tidak menyiratkan hubungan perluasan seperti titik dua.
+## Memilih pengganti
 
-Kalau tidak ada pola yang pas dan kalimat tidak bisa direstrukturisasi, jalan terakhir adalah " - " (hyphen dengan spasi) atau "·". Jangan jadikan ini kebiasaan: ini cadangan untuk kasus langka, bukan pengganti default, karena menukar satu tanda dengan tanda lain tanpa berpikir hanya memindahkan masalahnya. Tanda hubung berspasi juga bisa kabur dengan nama yang memang berhubung (misalnya "SIIG-NG"), jadi untuk dua bagian setara di judul pakai "·".
+Berhenti di pertanyaan pertama yang cocok.
+
+1. Sel atau baris kosong: "-". Di tabel angka keuangan tulis 0 atau n/a sesuai maksud.
+2. Rentang (angka, tanggal, halaman, rute): "sampai". Tanda hubung tanpa spasi ("P9-P14") hanya di tabel atau label sempit. Bukan rentang (skor, hubungan dua pihak): hubung biasa tanpa spasi, misalnya "skor 3-1", "model client-server".
+3. Sisipan atau keterangan lepas (di tengah kalimat, atau ditempel di ujung): koma kalau pendek dan kalimat tetap lancar tanpanya; kurung kalau berupa definisi, singkatan, angka, spesifikasi, atau sudah memuat koma. Sisipan panjang: pecah jadi dua kalimat.
+4. Kontras dengan "bukan" atau "melainkan": koma ("X, bukan Y"), atau tulis klaimnya langsung.
+5. Kepala entri (label, nama, ID, judul butir) dan keterangannya, di UI, tabel, atau daftar: titik dua.
+6. Dua bagian setara yang tidak saling menerangkan (nama sistem dan nama dokumen, versi dan tanggal), di judul atau baris metadata: " · ".
+7. Sisanya, dash tunggal di prosa: titik kalau bagian kedua bisa jadi kalimat sendiri; titik dua kalau bagian pertama menjanjikan isi dan bagian kedua menyebutkannya; koma kalau bagian kedua hanya lanjutan.
+8. Tidak ada yang pas: tulis ulang kalimatnya.
+
+Contoh per jenis teks (prosa, judul, UI, tabel, kode, email, akademik) ada di `references/patterns.md`. Buka saat ragu. Koma desimal ("8,08 : 1") jangan ditempeli koma pengganti; pakai titik atau kurung.
 
 ## Yang tidak diubah
 
-- Kutipan langsung dari sumber, nama resmi, judul karya, atau teks yang user tempel dan minta dibiarkan apa adanya. Ubah hanya kalau user minta.
-- Sintaks kode dan data: string yang memang bagian dari kontrak/format (misalnya nilai di file konfigurasi yang dibaca program). Kalau ragu, tanyakan, jangan diam-diam mengubah.
-- Panah "→" dan simbol lain yang bukan em/en dash tidak terkena aturan ini.
+Kutipan langsung, nama resmi, judul karya, dan string yang menjadi kontrak data (nilai konfigurasi, kunci yang dibaca program). Tandai barisnya dengan `dash-ok` agar pemindai melewatinya. Kalau tidak yakin sebuah string itu kontrak data atau teks tampilan: biarkan, lalu sebut di laporan akhir.
+
+`dash-ok` melewati seluruh baris, jadi pakai hanya di file teks atau kode. Di docx, pptx, dan xlsx jangan menulis "dash-ok" di isi dokumen (pembaca akan melihatnya). Pakai `--allow "potongan kutipan"` saat memindai, yang hanya mengabaikan dash di dalam potongan itu, atau cukup sebut di laporan akhir.
 
 ## Memindai
 
-Sebelum menyerahkan dokumen, file, atau teks panjang, jalankan pemindai. Targetnya 0 temuan.
+Pindai hanya file yang kamu tulis atau ubah di tugas ini. Target: 0 temuan di luar yang sengaja dibiarkan. Temuan di file final milik user dilaporkan, jangan ditimpa diam-diam.
 
 ```
-python scripts/scan_dashes.py <file-atau-folder> [...]
+python3 <folder-skill>/scripts/scan_dashes.py <file-atau-folder> [...]
 ```
 
-Mendukung .docx (isi, header, footer, catatan kaki), .md, .txt, kode, .json, .html, dan sejenisnya. Tiap temuan dicetak dengan lokasi, konteks, dan saran pola yang kemungkinan cocok (itu heuristik, bukan keputusan: periksa sendiri). Kode keluar 1 kalau ada temuan, jadi bisa dipakai sebagai pemeriksaan di akhir tugas.
+Mendukung teks atau kode apa pun (UTF-8, UTF-16, cp1252), .docx, .pptx, .xlsx (termasuk tabel, chart, nama sheet, rumus), escape Unicode, dan entitas HTML. Kode keluar 0 bersih, 1 ada temuan, 2 ada file tak terbaca atau tidak ada yang terpindai (jangan anggap lulus). Saran di output hanya heuristik.
 
-Untuk teks yang kamu tulis langsung di chat, tidak perlu menjalankan skrip, cukup patuhi pola di atas saat menulis.
+Teks Figma atau teks non-file: tulis semua string yang akan dipakai, satu per baris, lalu pindai sebelum menulis. Heredoc bertanda kutip aman untuk tanda kutip di dalam string:
 
-## Kalau kamu menemukan temuan di file yang sudah final
-
-Ikuti aturan versioning proyek (misalnya file jadi `-v2`) dan catat di changelog, jangan menimpa file lama diam-diam.
+```
+python3 <folder-skill>/scripts/scan_dashes.py - <<'EOF'
+string pertama
+string kedua
+EOF
+```
